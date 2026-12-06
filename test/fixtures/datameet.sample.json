@@ -1,0 +1,84 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.4516454,
+          27.2520587
+        ]
+      },
+      "type": "Feature",
+      "properties": {
+        "state": "Rajasthan",
+        "code": "BDHL",
+        "name": "Badhal",
+        "zone": "NWR",
+        "address": "Kishangarh Renwal, Rajasthan"
+      }
+    },
+    {
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.519746,
+          28.913427000000002
+        ]
+      },
+      "type": "Feature",
+      "properties": {
+        "state": "Uttar Pradesh",
+        "code": "KHH",
+        "name": "KICHHA",
+        "zone": "NER",
+        "address": "Kichha, Uttar Pradesh"
+      }
+    },
+    {
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.231363,
+          12.975217
+        ]
+      },
+      "type": "Feature",
+      "properties": {
+        "state": "Tamil Nadu",
+        "code": "PRGD",
+        "name": "Perungudi",
+        "zone": "SR",
+        "address": "Chennai, Tamil Nadu"
+      }
+    },
+    {
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.22000399999999,
+          28.642314
+        ]
+      },
+      "type": "Feature",
+      "properties": {
+        "state": null,
+        "code": "NDLS",
+        "name": "NEW DELHI",
+        "zone": null,
+        "address": null
+      }
+    },
+    {
+      "geometry": null,
+      "type": "Feature",
+      "properties": {
+        "state": null,
+        "code": "XX-BECE",
+        "name": "XX-BECE",
+        "zone": null,
+        "address": null
+      }
+    }
+  ]
+}

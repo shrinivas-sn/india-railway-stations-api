@@ -1,0 +1,24 @@
+{
+  "stations": [
+    {
+      "stnCode": "9BP3",
+      "stnName": "9Bp No3",
+      "stnCity": "9Bp No3"
+    },
+    {
+      "stnCode": "ACAB",
+      "stnName": "A-Cabin Bondamunda",
+      "stnCity": "A-Cabin Bondamunda"
+    },
+    {
+      "stnCode": "ABB",
+      "stnName": "Abada",
+      "stnCity": "Abada"
+    },
+    {
+      "stnCode": "NDLS",
+      "stnName": "New Delhi",
+      "stnCity": "New Delhi"
+    }
+  ]
+}
