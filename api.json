@@ -1,0 +1,22 @@
+{
+  "manifest_version": 1,
+  "slug": "india-railway-stations",
+  "name": "India Railway Station Directory API",
+  "one_liner": "Free, keyless REST API serving Indian railway station codes, names, zones, states, and coordinates.",
+  "category": "Transportation",
+  "repo": null,
+  "source": {
+    "name": "DataMeet Railways (CC0-1.0) + IamYVJ Indian Railway Stations (MIT)",
+    "url": "https://github.com/datameet/railways",
+    "license": "CC0-1.0 (datameet/railways) + MIT (IamYVJ/Indian_Railway_Stations_JSON)"
+  },
+  "not_provided": [
+    "Live train running status or PNR",
+    "Ticket availability or fares",
+    "Train schedules or timetables"
+  ],
+  "stack": null,
+  "deploy": { "portal_url": null, "api_base_url": null, "health_path": null, "warmup_path": null },
+  "routes": [],
+  "submission": { "terms": [], "targets": [] }
+}
