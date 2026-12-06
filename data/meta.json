@@ -5,11 +5,11 @@
     "https://raw.githubusercontent.com/datameet/railways/master/stations.json",
     "https://raw.githubusercontent.com/IamYVJ/Indian_Railway_Stations_JSON/master/railwayStationsList.json"
   ],
-  "fetched_at": "2026-12-06T04:27:37.911Z",
+  "fetched_at": "2026-12-06T16:44:21.273Z",
   "counts": {
     "stations": 10758,
     "with_coordinates": 8697,
-    "with_zone": 4458,
-    "zones": 19
+    "with_zone": 4352,
+    "zones": 18
   }
 }

@@ -3,8 +3,12 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
 const { createApp } = require('../src/app');
 const { ATTRIBUTION } = require('../src/stations-service');
+
+const readData = (name) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', name), 'utf8'));
 
 function listen(app) {
   return new Promise((resolve) => {
@@ -56,7 +60,8 @@ test('filtering, nearby Haversine search, zones, meta, and CORS *', async () => 
     const health = await getJson(url, '/health');
     assert.equal(health.status, 200);
     assert.equal(health.headers.get('access-control-allow-origin'), '*');
-    assert.equal(health.body.data.counts.stations, 10758);
+    assert.equal(health.body.meta.latest_fetched_at, readData('meta.json').fetched_at);
+    assert.equal(health.body.data.counts.stations, readData('stations.json').length);
 
     const list = await getJson(url, '/v1/stations?zone=SWR&has_coordinates=true');
     assert.equal(list.status, 200);
@@ -71,16 +76,18 @@ test('filtering, nearby Haversine search, zones, meta, and CORS *', async () => 
 
     const zones = await getJson(url, '/v1/zones');
     assert.equal(zones.status, 200);
-    assert.equal(zones.body.data.length, 19);
+    assert.equal(zones.body.data.length, readData('zones.json').length);
 
     const unassigned = await getJson(url, '/v1/stations?zone=UNASSIGNED&limit=5');
     assert.equal(unassigned.status, 200);
     assert.equal(unassigned.body.data.length, 5);
     assert.ok(unassigned.body.data.every((x) => !x.zone));
 
+    assert.ok(zones.body.data.every((z) => z.zone !== '?'), 'unknown zone marker must not be served as a zone');
+
     const meta = await getJson(url, '/v1/meta');
     assert.equal(meta.status, 200);
-    assert.equal(meta.body.data.counts.with_coordinates, 8697);
+    assert.equal(meta.body.data.counts.with_coordinates, readData('stations.json').filter((s) => s.coordinates).length);
   } finally {
     await new Promise((r) => server.close(r));
   }

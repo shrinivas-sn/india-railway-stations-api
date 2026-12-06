@@ -1,7 +1,7 @@
 [
   {
     "zone": "UNASSIGNED",
-    "count": 6300
+    "count": 6406
   },
   {
     "zone": "NR",
@@ -62,10 +62,6 @@
   {
     "zone": "SER",
     "count": 109
-  },
-  {
-    "zone": "?",
-    "count": 106
   },
   {
     "zone": "ECoR",

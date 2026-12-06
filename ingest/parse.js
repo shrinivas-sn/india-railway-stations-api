@@ -6,7 +6,12 @@ function normaliseCode(code) {
 
 function normaliseText(v) {
   const s = v !== undefined && v !== null ? String(v).trim() : "";
-  return s === "" ? null : s;
+  return s === "" || s === "?" ? null : s;
+}
+
+function normaliseState(v) {
+  const s = normaliseText(v);
+  return s === "Orissa" ? "Odisha" : s;
 }
 
 function mergeStations(dataMeetGeoJson, iamYvjObj) {
@@ -25,7 +30,7 @@ function mergeStations(dataMeetGeoJson, iamYvjObj) {
       code,
       name: normaliseText(props.name),
       zone: normaliseText(props.zone),
-      state: normaliseText(props.state),
+      state: normaliseState(props.state),
       address: normaliseText(props.address),
       city: null,
       coordinates: coords,
