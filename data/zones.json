@@ -1,0 +1,78 @@
+[
+  {
+    "zone": "UNASSIGNED",
+    "count": 6300
+  },
+  {
+    "zone": "NR",
+    "count": 590
+  },
+  {
+    "zone": "WR",
+    "count": 504
+  },
+  {
+    "zone": "NWR",
+    "count": 426
+  },
+  {
+    "zone": "SR",
+    "count": 335
+  },
+  {
+    "zone": "SCR",
+    "count": 294
+  },
+  {
+    "zone": "SWR",
+    "count": 290
+  },
+  {
+    "zone": "NER",
+    "count": 264
+  },
+  {
+    "zone": "ER",
+    "count": 263
+  },
+  {
+    "zone": "NFR",
+    "count": 262
+  },
+  {
+    "zone": "ECR",
+    "count": 212
+  },
+  {
+    "zone": "CR",
+    "count": 191
+  },
+  {
+    "zone": "WCR",
+    "count": 172
+  },
+  {
+    "zone": "NCR",
+    "count": 158
+  },
+  {
+    "zone": "SECR",
+    "count": 144
+  },
+  {
+    "zone": "SER",
+    "count": 109
+  },
+  {
+    "zone": "?",
+    "count": 106
+  },
+  {
+    "zone": "ECoR",
+    "count": 75
+  },
+  {
+    "zone": "KR",
+    "count": 63
+  }
+]
