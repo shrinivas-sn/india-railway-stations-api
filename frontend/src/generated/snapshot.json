@@ -1,0 +1,340 @@
+{
+  "meta": {
+    "source": "DataMeet Railways (CC0-1.0) + IamYVJ Indian Railway Stations (MIT)",
+    "attribution": "Data: DataMeet Railways (CC0-1.0) and IamYVJ Indian Railway Stations (MIT).",
+    "source_urls": [
+      "https://raw.githubusercontent.com/datameet/railways/master/stations.json",
+      "https://raw.githubusercontent.com/IamYVJ/Indian_Railway_Stations_JSON/master/railwayStationsList.json"
+    ],
+    "fetched_at": "2026-12-06T04:27:37.911Z",
+    "counts": {
+      "stations": 10758,
+      "with_coordinates": 8697,
+      "with_zone": 4458,
+      "zones": 19
+    }
+  },
+  "zones": [
+    {
+      "zone": "UNASSIGNED",
+      "count": 6300
+    },
+    {
+      "zone": "NR",
+      "count": 590
+    },
+    {
+      "zone": "WR",
+      "count": 504
+    },
+    {
+      "zone": "NWR",
+      "count": 426
+    },
+    {
+      "zone": "SR",
+      "count": 335
+    },
+    {
+      "zone": "SCR",
+      "count": 294
+    },
+    {
+      "zone": "SWR",
+      "count": 290
+    },
+    {
+      "zone": "NER",
+      "count": 264
+    },
+    {
+      "zone": "ER",
+      "count": 263
+    },
+    {
+      "zone": "NFR",
+      "count": 262
+    },
+    {
+      "zone": "ECR",
+      "count": 212
+    },
+    {
+      "zone": "CR",
+      "count": 191
+    },
+    {
+      "zone": "WCR",
+      "count": 172
+    },
+    {
+      "zone": "NCR",
+      "count": 158
+    },
+    {
+      "zone": "SECR",
+      "count": 144
+    },
+    {
+      "zone": "SER",
+      "count": 109
+    },
+    {
+      "zone": "?",
+      "count": 106
+    },
+    {
+      "zone": "ECoR",
+      "count": 75
+    },
+    {
+      "zone": "KR",
+      "count": 63
+    }
+  ],
+  "states": [
+    "Andhra Pradesh",
+    "Assam",
+    "Bangladesh",
+    "Bihar",
+    "Chandigarh",
+    "Chhattisgarh",
+    "Delhi NCT",
+    "Goa",
+    "Gujarat",
+    "Haryana",
+    "Himachal Pradesh",
+    "Jammu and Kashmir",
+    "Jharkhand",
+    "Karnataka",
+    "Kerala",
+    "Madhya Pradesh",
+    "Maharashtra",
+    "Mizoram",
+    "Nagaland",
+    "Odisha",
+    "Orissa",
+    "Puducherry",
+    "Punjab",
+    "Rajasthan",
+    "Tamil Nadu",
+    "Tripura",
+    "Uttar Pradesh",
+    "Uttarakhand",
+    "West Bengal"
+  ],
+  "stations": [
+    {
+      "code": "NDLS",
+      "name": "NEW DELHI",
+      "zone": null,
+      "state": null,
+      "address": null,
+      "city": "New Delhi",
+      "coordinates": {
+        "lon": 77.22000399999999,
+        "lat": 28.642314
+      },
+      "sources": [
+        "datameet/railways",
+        "IamYVJ/Indian_Railway_Stations_JSON"
+      ],
+      "source_url": "https://github.com/datameet/railways/blob/master/stations.json",
+      "attribution": "Data: DataMeet Railways (CC0-1.0) and IamYVJ Indian Railway Stations (MIT)."
+    },
+    {
+      "code": "CSTM",
+      "name": "MUMBAI CST",
+      "zone": "CR",
+      "state": "Maharashtra",
+      "address": "Mumbai, Maharashtra",
+      "city": "Mumbai",
+      "coordinates": {
+        "lon": 72.836903,
+        "lat": 18.944481
+      },
+      "sources": [
+        "datameet/railways",
+        "IamYVJ/Indian_Railway_Stations_JSON"
+      ],
+      "source_url": "https://github.com/datameet/railways/blob/master/stations.json",
+      "attribution": "Data: DataMeet Railways (CC0-1.0) and IamYVJ Indian Railway Stations (MIT)."
+    },
+    {
+      "code": "CSMT",
+      "name": "C Shivaji Maharaj T",
+      "zone": null,
+      "state": null,
+      "address": "Mumbai",
+      "city": "Mumbai",
+      "coordinates": null,
+      "sources": [
+        "IamYVJ/Indian_Railway_Stations_JSON"
+      ],
+      "source_url": "https://github.com/IamYVJ/Indian_Railway_Stations_JSON/blob/master/railwayStationsList.json",
+      "attribution": "Data: DataMeet Railways (CC0-1.0) and IamYVJ Indian Railway Stations (MIT)."
+    },
+    {
+      "code": "SBC",
+      "name": "BANGALORE CITY JN",
+      "zone": "SWR",
+      "state": "Karnataka",
+      "address": "Bengaluru, Karnataka",
+      "city": "Bangalore",
+      "coordinates": {
+        "lon": 77.56808299999999,
+        "lat": 12.977595
+      },
+      "sources": [
+        "datameet/railways",
+        "IamYVJ/Indian_Railway_Stations_JSON"
+      ],
+      "source_url": "https://github.com/datameet/railways/blob/master/stations.json",
+      "attribution": "Data: DataMeet Railways (CC0-1.0) and IamYVJ Indian Railway Stations (MIT)."
+    },
+    {
+      "code": "HWH",
+      "name": "HOWRAH JN",
+      "zone": null,
+      "state": null,
+      "address": null,
+      "city": "Kolkata",
+      "coordinates": {
+        "lon": 88.34099900000001,
+        "lat": 22.584077999999998
+      },
+      "sources": [
+        "datameet/railways",
+        "IamYVJ/Indian_Railway_Stations_JSON"
+      ],
+      "source_url": "https://github.com/datameet/railways/blob/master/stations.json",
+      "attribution": "Data: DataMeet Railways (CC0-1.0) and IamYVJ Indian Railway Stations (MIT)."
+    },
+    {
+      "code": "MAS",
+      "name": "CHENNAI CENTRAL",
+      "zone": null,
+      "state": null,
+      "address": null,
+      "city": "Chennai",
+      "coordinates": {
+        "lon": 80.27485630000001,
+        "lat": 13.0847613
+      },
+      "sources": [
+        "datameet/railways",
+        "IamYVJ/Indian_Railway_Stations_JSON"
+      ],
+      "source_url": "https://github.com/datameet/railways/blob/master/stations.json",
+      "attribution": "Data: DataMeet Railways (CC0-1.0) and IamYVJ Indian Railway Stations (MIT)."
+    },
+    {
+      "code": "SC",
+      "name": "SECUNDERABAD JN",
+      "zone": null,
+      "state": null,
+      "address": null,
+      "city": "Hyderabad",
+      "coordinates": {
+        "lon": 78.50148100000001,
+        "lat": 17.433146999999998
+      },
+      "sources": [
+        "datameet/railways",
+        "IamYVJ/Indian_Railway_Stations_JSON"
+      ],
+      "source_url": "https://github.com/datameet/railways/blob/master/stations.json",
+      "attribution": "Data: DataMeet Railways (CC0-1.0) and IamYVJ Indian Railway Stations (MIT)."
+    },
+    {
+      "code": "PUNE",
+      "name": "PUNE JN",
+      "zone": null,
+      "state": null,
+      "address": null,
+      "city": "Pune",
+      "coordinates": {
+        "lon": 73.873086,
+        "lat": 18.529378
+      },
+      "sources": [
+        "datameet/railways",
+        "IamYVJ/Indian_Railway_Stations_JSON"
+      ],
+      "source_url": "https://github.com/datameet/railways/blob/master/stations.json",
+      "attribution": "Data: DataMeet Railways (CC0-1.0) and IamYVJ Indian Railway Stations (MIT)."
+    },
+    {
+      "code": "ADI",
+      "name": "AHMEDABAD JN",
+      "zone": null,
+      "state": null,
+      "address": null,
+      "city": "Ahmedabad",
+      "coordinates": {
+        "lon": 72.601516,
+        "lat": 23.025515
+      },
+      "sources": [
+        "datameet/railways",
+        "IamYVJ/Indian_Railway_Stations_JSON"
+      ],
+      "source_url": "https://github.com/datameet/railways/blob/master/stations.json",
+      "attribution": "Data: DataMeet Railways (CC0-1.0) and IamYVJ Indian Railway Stations (MIT)."
+    },
+    {
+      "code": "JP",
+      "name": "JAIPUR",
+      "zone": null,
+      "state": null,
+      "address": null,
+      "city": "Jaipur",
+      "coordinates": {
+        "lon": 75.786923,
+        "lat": 26.920203
+      },
+      "sources": [
+        "datameet/railways",
+        "IamYVJ/Indian_Railway_Stations_JSON"
+      ],
+      "source_url": "https://github.com/datameet/railways/blob/master/stations.json",
+      "attribution": "Data: DataMeet Railways (CC0-1.0) and IamYVJ Indian Railway Stations (MIT)."
+    },
+    {
+      "code": "BPL",
+      "name": "BHOPAL JN",
+      "zone": null,
+      "state": null,
+      "address": null,
+      "city": "Bhopal  Junction",
+      "coordinates": {
+        "lon": 77.4131428577,
+        "lat": 23.266884384300003
+      },
+      "sources": [
+        "datameet/railways",
+        "IamYVJ/Indian_Railway_Stations_JSON"
+      ],
+      "source_url": "https://github.com/datameet/railways/blob/master/stations.json",
+      "attribution": "Data: DataMeet Railways (CC0-1.0) and IamYVJ Indian Railway Stations (MIT)."
+    },
+    {
+      "code": "LKO",
+      "name": "LUCKNOW",
+      "zone": null,
+      "state": null,
+      "address": null,
+      "city": "Lucknow",
+      "coordinates": {
+        "lon": 80.925291,
+        "lat": 26.830675
+      },
+      "sources": [
+        "datameet/railways",
+        "IamYVJ/Indian_Railway_Stations_JSON"
+      ],
+      "source_url": "https://github.com/datameet/railways/blob/master/stations.json",
+      "attribution": "Data: DataMeet Railways (CC0-1.0) and IamYVJ Indian Railway Stations (MIT)."
+    }
+  ]
+}
