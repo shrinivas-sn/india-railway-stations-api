@@ -56,4 +56,47 @@ export const GUIDES = [
       },
     ],
   },
+  {
+    id: 'checking-where-a-station-zone-or-state-came-from',
+    shortTitle: 'Zone & State Sources',
+    title: "Checking Where a Station's Zone or State Came From",
+    date: '2026-12-06',
+    readTime: '3 min read',
+    summary: 'Read zone_source and state_source to see which dataset supplied each value, and list stations that still have no zone.',
+    sections: [
+      {
+        heading: 'Read the source fields',
+        paragraphs: [
+          'zone_source is datameet or wikidata. state_source is datameet or natural-earth. Both are null when the value itself is null.',
+          'A natural-earth state is worked out from the station coordinates. It is filled only when no other state lies within 5 km, so stations close to a border can stay empty.',
+        ],
+        code: 'curl -s "https://india-railway-stations-api.vercel.app/v1/stations/NDLS"',
+        responseSnippet: {
+          success: true,
+          data: {
+            code: 'NDLS',
+            name: 'NEW DELHI',
+            zone: 'NR',
+            zone_source: 'wikidata',
+            state: 'Delhi',
+            state_source: 'natural-earth',
+          },
+        },
+      },
+      {
+        heading: 'Find stations with no zone',
+        paragraphs: [
+          'GET /v1/zones lists every zone with its station count. Stations without a zone are counted under UNASSIGNED, and you can page through them with zone=UNASSIGNED. A zone code that does not exist returns HTTP 404 with the valid codes.',
+        ],
+        code: 'curl -s "https://india-railway-stations-api.vercel.app/v1/stations?zone=UNASSIGNED&limit=10"',
+      },
+      {
+        heading: 'South Coast Railway',
+        paragraphs: [
+          'South Coast Railway has its own code, SCoR. Older lists place many of these stations under SCR or ECoR, so expect differences when you compare.',
+        ],
+        code: 'curl -s "https://india-railway-stations-api.vercel.app/v1/stations?zone=SCoR&limit=10"',
+      },
+    ],
+  },
 ];
