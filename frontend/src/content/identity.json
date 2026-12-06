@@ -58,7 +58,7 @@
   "project": {
     "slug": "india-railway-stations",
     "name": "India Railway Station Directory API",
-    "repo": "",
+    "repo": "https://github.com/shrinivas-sn/india-railway-stations-api",
     "portal": "",
     "sourceName": "DataMeet Railways (CC0-1.0) + IamYVJ Indian Railway Stations (MIT)",
     "sourceUrl": "https://github.com/datameet/railways",
