@@ -64,7 +64,7 @@ export default function StatusPage() {
         </div>
 
         {health ? (
-          <div className="response-panel">
+          <div className="response-panel" aria-live="polite">
             <div className="response-head">
               <strong>Live /health response</strong>
               <span className="mono">{`HTTP ${health.status}`}</span>

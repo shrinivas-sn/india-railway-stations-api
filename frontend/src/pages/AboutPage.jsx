@@ -36,6 +36,12 @@ export default function AboutPage() {
           <dt>Last Fetch</dt>
           <dd className="mono">{snapshot.meta.fetched_at}</dd>
         </dl>
+
+        <h2>Report Bugs, Data Errors, or Requests</h2>
+        <p>
+          Spotted a missing halt, wrong zone code, or API bug? Reach the maintainer via{' '}
+          <a href="https://www.shrinivasn.com/">shrinivasn.com</a> with the station code and upstream reference.
+        </p>
       </section>
     </div>
   );

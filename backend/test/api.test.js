@@ -73,6 +73,11 @@ test('filtering, nearby Haversine search, zones, meta, and CORS *', async () => 
     assert.equal(zones.status, 200);
     assert.equal(zones.body.data.length, 19);
 
+    const unassigned = await getJson(url, '/v1/stations?zone=UNASSIGNED&limit=5');
+    assert.equal(unassigned.status, 200);
+    assert.equal(unassigned.body.data.length, 5);
+    assert.ok(unassigned.body.data.every((x) => !x.zone));
+
     const meta = await getJson(url, '/v1/meta');
     assert.equal(meta.status, 200);
     assert.equal(meta.body.data.counts.with_coordinates, 8697);

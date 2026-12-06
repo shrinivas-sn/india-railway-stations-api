@@ -137,7 +137,13 @@ function createStationsService({ dataDir = DEFAULT_DATA_DIR } = {}) {
     const matched = [];
     for (const entry of indexed) {
       if (qLow && !entry.searchHay.includes(qLow)) continue;
-      if (zLow && entry.zoneLow !== zLow) continue;
+      if (zLow) {
+        if (zLow === 'unassigned') {
+          if (entry.zoneLow) continue;
+        } else if (entry.zoneLow !== zLow) {
+          continue;
+        }
+      }
       if (sLow && !entry.stateLow.includes(sLow)) continue;
       if (hasCoordinates !== undefined && entry.hasCoords !== hasCoordinates) continue;
       matched.push(entry.raw);
@@ -169,17 +175,17 @@ function createStationsService({ dataDir = DEFAULT_DATA_DIR } = {}) {
       const { lat: sLat, lon: sLon } = entry.raw.coordinates;
       const dist = haversineKm(lat, lon, sLat, sLon);
       if (dist <= km) {
-        results.push({
-          ...entry.raw,
-          distance_km: Number(dist.toFixed(2)),
-        });
+        results.push({ raw: entry.raw, dist });
       }
     }
 
-    results.sort((a, b) => a.distance_km - b.distance_km);
+    results.sort((a, b) => a.dist - b.dist);
 
     return {
-      items: results.slice(0, limit),
+      items: results.slice(0, limit).map(({ raw, dist }) => ({
+        ...raw,
+        distance_km: Number(dist.toFixed(2)),
+      })),
       totalMatched: results.length,
       filters: { lat, lon, km, limit },
     };

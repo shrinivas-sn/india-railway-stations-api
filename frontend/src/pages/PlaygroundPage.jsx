@@ -108,7 +108,7 @@ export default function PlaygroundPage() {
                 label="Zone"
                 value={zoneVal}
                 onChange={setZoneVal}
-                options={snapshot.zones.filter((z) => z.zone !== 'UNASSIGNED').map((z) => z.zone)}
+                options={snapshot.zones.filter((z) => z.zone !== 'UNASSIGNED' && z.zone !== '?').map((z) => z.zone)}
                 placeholder="Any zone"
               />
               <div className="field-group">
@@ -139,6 +139,17 @@ export default function PlaygroundPage() {
                 <label htmlFor="pg-km">Radius km (max 50)</label>
                 <input id="pg-km" type="number" min="1" max="50" value={kmVal} onChange={(e) => setKmVal(e.target.value)} />
               </div>
+              <div className="field-group">
+                <label htmlFor="pg-nearby-limit">Limit</label>
+                <input
+                  id="pg-nearby-limit"
+                  type="number"
+                  min="1"
+                  max="100"
+                  value={limitVal}
+                  onChange={(e) => setLimitVal(e.target.value)}
+                />
+              </div>
             </>
           ) : null}
 
@@ -152,7 +163,7 @@ export default function PlaygroundPage() {
         <CodeSnippet language="bash" code={`curl -s "${origin}${requestPath}"`} />
 
         {responseBody ? (
-          <div className="response-panel">
+          <div className="response-panel" aria-live="polite">
             <div className="response-head">
               <strong>Response</strong>
               {statusCode ? <span className="mono">{`HTTP ${statusCode}`}</span> : null}

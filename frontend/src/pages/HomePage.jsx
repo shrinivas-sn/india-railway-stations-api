@@ -67,7 +67,9 @@ export default function HomePage() {
             <span className="metric-label">With Coordinates</span>
           </div>
           <div className="metric-cell">
-            <span className="metric-num">{snapshot.meta.counts.zones - 1}</span>
+            <span className="metric-num">
+              {snapshot.zones.filter((z) => z.zone !== 'UNASSIGNED' && z.zone !== '?').length}
+            </span>
             <span className="metric-label">Named Railway Zones</span>
           </div>
           <div className="metric-cell">
@@ -109,7 +111,7 @@ export default function HomePage() {
             label="Zone"
             value={zoneFilter}
             onChange={setZoneFilter}
-            options={snapshot.zones.filter((z) => z.zone !== 'UNASSIGNED').map((z) => z.zone)}
+            options={snapshot.zones.filter((z) => z.zone !== 'UNASSIGNED' && z.zone !== '?').map((z) => z.zone)}
             placeholder="All zones"
           />
 
@@ -129,7 +131,11 @@ export default function HomePage() {
           </div>
         </form>
 
-        {error ? <p className="inline-error">{error}</p> : null}
+        {error ? (
+          <p className="inline-error" role="alert">
+            {error}
+          </p>
+        ) : null}
 
         <div className="table-scroll">
           <table className="data-table">
@@ -185,7 +191,7 @@ export default function HomePage() {
               </thead>
               <tbody>
                 {snapshot.zones
-                  .filter((z) => z.zone !== 'UNASSIGNED')
+                  .filter((z) => z.zone !== 'UNASSIGNED' && z.zone !== '?')
                   .slice(0, 6)
                   .map((z) => (
                     <tr key={z.zone}>

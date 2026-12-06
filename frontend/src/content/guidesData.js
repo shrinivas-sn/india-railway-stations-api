@@ -12,7 +12,7 @@ export const GUIDES = [
         heading: 'Direct code lookup and partial search',
         paragraphs: [
           'Call GET /v1/stations/:code with any station code (case-insensitive) such as NDLS, CSTM, CSMT, SBC, or HWH. Unknown codes return HTTP 404 with code NOT_FOUND.',
-          'Every record carries code, name, zone, state, address, city, coordinates, sources, source_url, and attribution. Smaller halts sourced from IamYVJ retain null zone and coordinates rather than synthetic coordinates.',
+          'Every record carries code, name, zone, state, address, city, coordinates, sources, source_url, and attribution. Smaller halts from IamYVJ as well as some upstream DataMeet junctions (including NDLS and HWH) carry null zone/state fields rather than synthesized values.',
         ],
         code: 'curl -s "https://india-railway-stations-api.vercel.app/v1/stations/CSTM"',
         responseSnippet: {

@@ -36,20 +36,30 @@ export function buildOpenApiSpec(siteUrl) {
   const paths = {};
   for (const ep of API_ENDPOINTS) {
     const openapiPath = ep.path.replace(/:([a-zA-Z0-9_]+)/g, '{$1}');
-    const pathParams = [...ep.path.matchAll(/:([a-zA-Z0-9_]+)/g)].map((m) => ({
-      name: m[1],
-      in: 'path',
-      required: true,
-      schema: { type: 'string' },
-    }));
+    const isV1 = openapiPath.startsWith('/v1');
     paths[openapiPath] = {
       get: {
         summary: ep.summary,
-        ...(pathParams.length ? { parameters: pathParams } : {}),
+        ...(ep.parameters?.length ? { parameters: ep.parameters } : {}),
         responses: {
-          200: { description: 'Successful JSON envelope `{ success: true, data, meta }`' },
+          200: {
+            description: 'Successful JSON envelope `{ success: true, data, meta }`',
+            content: {
+              'application/json': {
+                schema: {
+                  type: 'object',
+                  properties: {
+                    success: { type: 'boolean' },
+                    data: { type: ['array', 'object'] },
+                    meta: { type: 'object' },
+                  },
+                },
+              },
+            },
+          },
           400: { description: 'Validation error (`INVALID_PARAM`)' },
           404: { description: 'Station code or route not found' },
+          ...(isV1 ? { 429: { description: 'Rate limit exceeded (`RATE_LIMITED`: 100 req / 15 min / IP)' } } : {}),
         },
       },
     };

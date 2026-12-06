@@ -35,3 +35,17 @@
 - **Attribution:** `"Data: DataMeet Railways (CC0-1.0) and IamYVJ Indian Railway Stations (MIT)."`
 - **Portal pages (`CONVENTIONS.md`):** `/`, `/docs`, `/playground`, `/guides`, `/status`, `/about`.
 - **Owner sign-off:** Approved by owner on `2026-12-06` (`"Approve all three designs (Phases 6, 8, and 9)"`).
+
+## D-AUDIT — Production Readiness & Non-Fixture Spot-Checks (2026-12-06)
+
+- **Decision:** **`prod-audit-passed`**
+- **Automated Verification (`SITE_URL=https://india-railway-stations-api.vercel.app`):**
+  - `npm run verify` exited `0` (ingest + backend tests, SSR render test, Vite build + prerender of 8 routes + `404.html`, dist check, and `verify-seo` `0 errors, 0 warnings`).
+  - `real-data-gate.js` returned `PASS (0 finding(s))`.
+  - `manifest.js validate` exited `0`.
+- **Non-Fixture Side-by-Side Spot-Checks vs Live `datameet/railways/stations.json`:**
+  1. `MAS` (`CHENNAI CENTRAL`, `lat: 13.0847613, lon: 80.27485630000001`): exact match with live DataMeet GeoJSON.
+  2. `PUNE` (`PUNE JN`, `lat: 18.529378, lon: 73.873086`): exact match with live DataMeet GeoJSON.
+  3. `ADI` (`AHMEDABAD JN`, `lat: 23.025515, lon: 72.601516`): exact match with live DataMeet GeoJSON.
+- **8-Dimension Audit & Remediation Summary:**
+  - Resolved all `prod-auditor` findings: full OpenAPI query/path parameter & 429 specs in `geo.mjs`, filtered `?`/`UNASSIGNED` zones accurately in UI + `zone=UNASSIGNED` query support in `stations-service.js`, raw-distance Haversine sorting before rounding, visible `limit` control for `/v1/stations/nearby` in `PlaygroundPage`, `guidesData.js` null-zone accuracy, bug/data-error section on `AboutPage`, and `role="alert"` / `aria-live="polite"`.
