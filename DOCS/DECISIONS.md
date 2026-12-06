@@ -14,3 +14,24 @@
 - `chirag127/india-railway-stations-api`: archived `157`-byte placeholder stub.
 - `eRail` / `RailRadar`: keyed APIs (`competitor_bar` fail).
 - `datameet` / `IamYVJ` / Kaggle / Wikidata (`9,505` stations): raw files / SPARQL only, no hosted REST API.
+
+## D-DESIGN — Endpoints, Storage & Portal (2026-12-06 — Awaiting Owner Input 6)
+
+- **Approval state:** Pending owner design approval (`IDEA-LOG.md` remains `project-created` until Owner Input 6 approves).
+
+### Endpoints (`/v1`, CORS `*`, envelope `{ status, count, meta, data }`)
+
+| Method & Path | Params | Behavior |
+|---|---|---|
+| `GET /health` | — | Health check |
+| `GET /v1/stations` | `q`, `zone`, `state`, `has_coordinates` (`true` \| `false`), `limit` (default `20`, max `100`), `offset` | Search & filter Indian railway stations (`400` on invalid params or `limit > 100`) |
+| `GET /v1/stations/nearby` | `lat`, `lon`, `km` (default `10`, max `50`) | Haversine search over `8,697` stations with coordinates (`400` if `km > 50`) |
+| `GET /v1/stations/:code` | `:code` (case-insensitive station code e.g. `NDLS`, `BDHL`) | Lookup station by code (`404` if unknown) |
+| `GET /v1/zones` | — | Distinct railway zones with station counts |
+| `GET /v1/meta` | — | Merged dataset totals & upstream source citations |
+
+### Storage, Attribution & Portal
+- **Storage:** Committed JSON (`data/stations.json`, measured `4.06 MB` across `10,758` merged stations; D5).
+- **Attribution:** `"Data: DataMeet Railways (CC0-1.0) and IamYVJ Indian Railway Stations (MIT)."`
+- **Portal pages (`CONVENTIONS.md`):** `/`, `/docs`, `/playground`, `/guides`, `/status`, `/about`.
+- **Owner sign-off:** _Pending owner approval (`Owner input 6`)._
