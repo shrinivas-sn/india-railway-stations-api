@@ -1,8 +1,9 @@
+import { COUNTS } from '../generated/counts.js';
 export const API_ENDPOINTS = [
   {
     method: 'GET',
     path: '/v1/stations',
-    summary: 'Search and filter 10,758 Indian railway stations.',
+    summary: `Search and filter ${COUNTS.stations} Indian railway stations.`,
     query: 'q, zone, state, has_coordinates (true|false), limit (default 20, max 100), offset',
     example: '/v1/stations?zone=SWR&has_coordinates=true&limit=10',
     parameters: [

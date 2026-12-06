@@ -1,15 +1,18 @@
 {
-  "source": "DataMeet Railways (CC0-1.0) + IamYVJ Indian Railway Stations (MIT)",
-  "attribution": "Data: DataMeet Railways (CC0-1.0) and IamYVJ Indian Railway Stations (MIT).",
+  "source": "DataMeet Railways (CC0-1.0) + IamYVJ Indian Railway Stations (MIT) + Wikidata (CC0) + Natural Earth (public domain)",
+  "attribution": "Data: DataMeet Railways (CC0-1.0), IamYVJ Indian Railway Stations (MIT), Wikidata (CC0) and Natural Earth (public domain).",
   "source_urls": [
     "https://raw.githubusercontent.com/datameet/railways/master/stations.json",
-    "https://raw.githubusercontent.com/IamYVJ/Indian_Railway_Stations_JSON/master/railwayStationsList.json"
+    "https://raw.githubusercontent.com/IamYVJ/Indian_Railway_Stations_JSON/master/railwayStationsList.json",
+    "https://www.wikidata.org/wiki/Property:P5696",
+    "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/"
   ],
-  "fetched_at": "2026-12-06T16:57:51.065Z",
+  "fetched_at": "2026-12-06T17:43:35.367Z",
   "counts": {
     "stations": 10758,
     "with_coordinates": 8697,
-    "with_zone": 4352,
+    "with_zone": 9244,
+    "with_state": 9394,
     "zones": 18
   }
 }

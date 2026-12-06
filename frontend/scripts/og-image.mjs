@@ -70,7 +70,7 @@ const html = `<!doctype html>
     <div>
       <span class="tag">KEYLESS REST API · CORS *</span>
       <h1>India Railway Stations API</h1>
-      <p>10,758 Stations · 8,697 Coordinates · Codes, Zones &amp; Nearby Lookup</p>
+      <p>10,000+ Stations · 8,000+ Coordinates · Codes, Zones &amp; Nearby Lookup</p>
     </div>
     <div class="footer">
       <span>GET /v1/stations · /v1/stations/nearby · /v1/zones</span>

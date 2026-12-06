@@ -1,10 +1,11 @@
+import { COUNTS } from '../generated/counts.js';
 import { GUIDES } from './guidesData.js';
 
 export const PAGE_META = {
   home: {
     title: 'India Railway Stations API | Station Codes & Lookup',
     description:
-      'Keyless REST API serving 10,758 Indian railway station codes, zones, states, and 8,697 geocoded coordinates.',
+      `Keyless REST API serving ${COUNTS.stations} Indian railway station codes, zones, states, and ${COUNTS.with_coordinates} geocoded coordinates.`,
   },
   docs: {
     title: 'API Docs | India Railway Stations API',
@@ -29,7 +30,7 @@ export const PAGE_META = {
   about: {
     title: 'About | India Railway Stations API',
     description:
-      'Provenance of the CC0 DataMeet and MIT IamYVJ station datasets and how records are merged and queried.',
+      'Where station, zone and state data comes from: DataMeet, IamYVJ, Wikidata and Natural Earth, and how it is merged.',
   },
   notFound: {
     title: 'Page Not Found | India Railway Stations API',

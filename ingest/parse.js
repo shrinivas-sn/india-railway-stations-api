@@ -11,7 +11,7 @@ function normaliseText(v) {
 
 function normaliseState(v) {
   const s = normaliseText(v);
-  return s === "Orissa" ? "Odisha" : s;
+  return { Orissa: "Odisha", "Delhi NCT": "Delhi" }[s] || s;
 }
 
 function mergeStations(dataMeetGeoJson, iamYvjObj) {
@@ -36,7 +36,7 @@ function mergeStations(dataMeetGeoJson, iamYvjObj) {
       coordinates: coords,
       sources: ["datameet/railways"],
       source_url: "https://github.com/datameet/railways/blob/master/stations.json",
-      attribution: "Data: DataMeet Railways (CC0-1.0) and IamYVJ Indian Railway Stations (MIT).",
+      attribution: "Data: DataMeet Railways (CC0-1.0), IamYVJ Indian Railway Stations (MIT), Wikidata (CC0) and Natural Earth (public domain).",
     });
   }
 
@@ -64,7 +64,7 @@ function mergeStations(dataMeetGeoJson, iamYvjObj) {
         coordinates: null,
         sources: ["IamYVJ/Indian_Railway_Stations_JSON"],
         source_url: "https://github.com/IamYVJ/Indian_Railway_Stations_JSON/blob/master/railwayStationsList.json",
-        attribution: "Data: DataMeet Railways (CC0-1.0) and IamYVJ Indian Railway Stations (MIT).",
+        attribution: "Data: DataMeet Railways (CC0-1.0), IamYVJ Indian Railway Stations (MIT), Wikidata (CC0) and Natural Earth (public domain).",
       });
     }
   }

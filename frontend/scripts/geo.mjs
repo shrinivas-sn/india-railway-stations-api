@@ -1,5 +1,6 @@
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { COUNTS } from '../src/generated/counts.js';
 import { API_ENDPOINTS } from '../src/content/apiReference.js';
 import { ATTRIBUTION, SITE_NAME } from '../src/content/site.js';
 
@@ -7,7 +8,7 @@ export function buildLlmsTxt(siteUrl) {
   const lines = [
     `# ${SITE_NAME}`,
     '',
-    `> Keyless JSON REST API serving 10,758 Indian railway station codes, zones, states, and 8,697 geocoded coordinates.`,
+    `> Keyless JSON REST API serving ${COUNTS.stations} Indian railway station codes, zones, states, and ${COUNTS.with_coordinates} geocoded coordinates.`,
     '',
     `Base URL: ${siteUrl}`,
     `Attribution: ${ATTRIBUTION}`,

@@ -1,74 +1,78 @@
 [
   {
     "zone": "UNASSIGNED",
-    "count": 6406
+    "count": 1514
   },
   {
     "zone": "NR",
-    "count": 590
+    "count": 1062
   },
   {
     "zone": "WR",
-    "count": 504
-  },
-  {
-    "zone": "NWR",
-    "count": 426
+    "count": 853
   },
   {
     "zone": "SR",
-    "count": 335
-  },
-  {
-    "zone": "SCR",
-    "count": 294
-  },
-  {
-    "zone": "SWR",
-    "count": 290
-  },
-  {
-    "zone": "NER",
-    "count": 264
-  },
-  {
-    "zone": "ER",
-    "count": 263
-  },
-  {
-    "zone": "NFR",
-    "count": 262
+    "count": 778
   },
   {
     "zone": "ECR",
-    "count": 212
+    "count": 703
+  },
+  {
+    "zone": "ER",
+    "count": 609
+  },
+  {
+    "zone": "NWR",
+    "count": 606
+  },
+  {
+    "zone": "NFR",
+    "count": 555
   },
   {
     "zone": "CR",
-    "count": 191
+    "count": 541
   },
   {
-    "zone": "WCR",
-    "count": 172
+    "zone": "NER",
+    "count": 493
+  },
+  {
+    "zone": "SCoR",
+    "count": 457
+  },
+  {
+    "zone": "SWR",
+    "count": 422
   },
   {
     "zone": "NCR",
-    "count": 158
+    "count": 414
   },
   {
-    "zone": "SECR",
-    "count": 144
+    "zone": "SCR",
+    "count": 389
   },
   {
     "zone": "SER",
-    "count": 109
+    "count": 383
+  },
+  {
+    "zone": "WCR",
+    "count": 337
+  },
+  {
+    "zone": "SECR",
+    "count": 307
   },
   {
     "zone": "ECoR",
-    "count": 75
+    "count": 268
   },
   {
     "zone": "KR",
-    "count": 63
+    "count": 67
   }
 ]

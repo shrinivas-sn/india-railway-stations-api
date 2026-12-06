@@ -60,9 +60,9 @@
     "name": "India Railway Station Directory API",
     "repo": "https://github.com/shrinivas-sn/india-railway-stations-api",
     "portal": "",
-    "sourceName": "DataMeet Railways (CC0-1.0) + IamYVJ Indian Railway Stations (MIT)",
+    "sourceName": "DataMeet Railways (CC0-1.0) + IamYVJ Indian Railway Stations (MIT) + Wikidata (CC0) + Natural Earth (public domain)",
     "sourceUrl": "https://github.com/datameet/railways",
-    "sourceLicense": "CC0-1.0 (datameet/railways) + MIT (IamYVJ/Indian_Railway_Stations_JSON)",
+    "sourceLicense": "CC0-1.0 (datameet/railways) + MIT (IamYVJ/Indian_Railway_Stations_JSON) + CC0-1.0 (Wikidata) + public domain (Natural Earth)",
     "notProvided": [
       "Live train running status or PNR",
       "Ticket availability or fares",

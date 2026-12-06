@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const ATTRIBUTION = 'Data: DataMeet Railways (CC0-1.0) and IamYVJ Indian Railway Stations (MIT).';
+const ATTRIBUTION = 'Data: DataMeet Railways (CC0-1.0), IamYVJ Indian Railway Stations (MIT), Wikidata (CC0) and Natural Earth (public domain).';
 const SOURCE_NAME = 'DataMeet Railways + IamYVJ Indian Railway Stations';
 const SOURCE_URL = 'https://github.com/datameet/railways';
 const DEFAULT_DATA_DIR = path.resolve(__dirname, '..', '..', 'data');
@@ -103,6 +103,13 @@ function haversineKm(lat1, lon1, lat2, lon2) {
   return 2 * EARTH_RADIUS_KM * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
+/** CONVENTIONS: an unknown enum-like value is a 404 that lists the valid values. */
+function unknownValue(name, value, valid) {
+  return new ApiError(404, `UNKNOWN_${name.toUpperCase()}`, `Unknown ${name} '${String(value).slice(0, 64)}'. Valid values: ${valid.join(', ')}.`, {
+    valid_values: valid,
+  });
+}
+
 function createStationsService({ dataDir = DEFAULT_DATA_DIR } = {}) {
   const stations = readJson(dataDir, 'stations.json');
   const zones = readJson(dataDir, 'zones.json');
@@ -133,6 +140,9 @@ function createStationsService({ dataDir = DEFAULT_DATA_DIR } = {}) {
     const qLow = q ? q.toLowerCase() : null;
     const zLow = zone ? zone.toLowerCase() : null;
     const sLow = state ? state.toLowerCase() : null;
+    const zoneNames = zones.map((z) => z.zone);
+    if (zLow && !zoneNames.some((z) => z.toLowerCase() === zLow)) throw unknownValue('zone', zone, zoneNames);
+    if (sLow && !states.some((s) => s.toLowerCase().includes(sLow))) throw unknownValue('state', state, states);
 
     const matched = [];
     for (const entry of indexed) {

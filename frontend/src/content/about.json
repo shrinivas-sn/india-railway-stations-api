@@ -1,8 +1,8 @@
 {
-  "summary": "Keyless REST API indexing 10,758 Indian railway station codes, zones, states, and GPS coordinates.",
+  "summary": "Keyless REST API indexing Indian railway station codes, zones, states, and GPS coordinates.",
   "problem": "Station directories in open repositories exist as raw GeoJSON or flat JSON dumps without zone filtering, station code routing, or nearby Haversine lookup.",
   "whyBuilt": "Developers building travel tools, civic maps, and logistics forms needed a zero-auth endpoint resolving station codes (NDLS, CSTM, SBC, HWH) and nearby stops.",
-  "howMade": "Ingest scripts merge DataMeet Railways (CC0-1.0) and IamYVJ Indian Railway Stations (MIT) into normalized JSON served cleanly over Express 5.",
+  "howMade": "Ingest scripts merge DataMeet Railways (CC0-1.0) and IamYVJ Indian Railway Stations (MIT) into normalized JSON, then fill missing zones from Wikidata railway divisions and missing states from Natural Earth boundaries. Each record says where its zone and state came from.",
   "audiences": [
     "Travel, transit, and civic web developers",
     "GIS and transport spatial analysts",

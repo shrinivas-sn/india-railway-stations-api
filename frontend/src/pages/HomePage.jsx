@@ -54,7 +54,7 @@ export default function HomePage() {
       <section className="card">
         <h1>India Railway Stations API</h1>
         <p className="hero-lead">
-          Keyless JSON REST API serving {snapshot.meta.counts.stations.toLocaleString('en-IN')} Indian railway station codes, zones, states, and coordinates merged from DataMeet Railways and IamYVJ.
+          Keyless JSON REST API serving {snapshot.meta.counts.stations.toLocaleString('en-IN')} Indian railway station codes, zones, states, and coordinates merged from DataMeet Railways, IamYVJ, Wikidata and Natural Earth.
         </p>
 
         <div className="metric-grid">

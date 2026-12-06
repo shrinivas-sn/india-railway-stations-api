@@ -33,7 +33,7 @@ export default function StatusPage() {
       <section className="card">
         <h1>Dataset &amp; Service Status</h1>
         <p className="hero-lead">
-          Committed station directory merged from DataMeet Railways (CC0-1.0) and IamYVJ (MIT), served directly with zero database cold starts.
+          Committed station directory merged from DataMeet Railways (CC0-1.0), IamYVJ (MIT), Wikidata (CC0) and Natural Earth (public domain), served directly with zero database cold starts.
         </p>
         <p className="about-updated">{`Last updated: ${DISPLAY_UPDATED}`}</p>
 

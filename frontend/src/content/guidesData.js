@@ -1,3 +1,4 @@
+import { COUNTS } from '../generated/counts.js';
 export const GUIDES = [
   {
     id: 'resolving-station-codes-and-zones',
@@ -6,13 +7,13 @@ export const GUIDES = [
     date: '2026-12-06',
     readTime: '4 min read',
     summary:
-      'Query GET /v1/stations/:code or filter GET /v1/stations by zone, state, and has_coordinates across 10,758 records.',
+      `Query GET /v1/stations/:code or filter GET /v1/stations by zone, state, and has_coordinates across ${COUNTS.stations} records.`,
     sections: [
       {
         heading: 'Direct code lookup and partial search',
         paragraphs: [
           'Call GET /v1/stations/:code with any station code (case-insensitive) such as NDLS, CSTM, CSMT, SBC, or HWH. Unknown codes return HTTP 404 with code NOT_FOUND.',
-          'Every record carries code, name, zone, state, address, city, coordinates, sources, source_url, and attribution. Smaller halts from IamYVJ as well as some upstream DataMeet junctions (including NDLS and HWH) carry null zone/state fields rather than synthesized values.',
+          'Every record carries code, name, zone, zone_source, state, state_source, address, city, coordinates, sources, source_url, and attribution. A zone or state the upstream lists lack is filled from Wikidata or Natural Earth, and the matching _source field says so. Where the evidence is unclear, such as a station within 5 km of a state border, the field stays null.',
         ],
         code: 'curl -s "https://india-railway-stations-api.vercel.app/v1/stations/CSTM"',
         responseSnippet: {
@@ -43,7 +44,7 @@ export const GUIDES = [
     date: '2026-12-06',
     readTime: '3 min read',
     summary:
-      'Use GET /v1/stations/nearby with lat, lon, and km (up to 50 km) to rank the closest of 8,697 geocoded Indian stations.',
+      `Use GET /v1/stations/nearby with lat, lon, and km (up to 50 km) to rank the closest of ${COUNTS.with_coordinates} geocoded Indian stations.`,
     sections: [
       {
         heading: 'Radius parameters and bounds',

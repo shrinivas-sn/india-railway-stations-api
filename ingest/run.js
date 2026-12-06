@@ -4,10 +4,15 @@ const https = require("node:https");
 const fs = require("node:fs");
 const path = require("node:path");
 const { mergeStations } = require("./parse.js");
+const { enrichStations } = require("./enrich.js");
 
 const DM_URL = "https://raw.githubusercontent.com/datameet/railways/master/stations.json";
 const YVJ_URL = "https://raw.githubusercontent.com/IamYVJ/Indian_Railway_Stations_JSON/master/railwayStationsList.json";
 const DATA_DIR = path.join(__dirname, "..", "data");
+const REFERENCE = {
+  wikidata: require("./reference/wikidata-stations.json"),
+  boundaries: require("./reference/state-boundaries.json"),
+};
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -48,7 +53,7 @@ function assertCountWithinDropLimit(prevCount, nextCount, label) {
 }
 
 function buildDatasets(dmJson, yvjJson, fetchedAt = new Date().toISOString()) {
-  const stations = mergeStations(dmJson, yvjJson);
+  const stations = enrichStations(mergeStations(dmJson, yvjJson), REFERENCE);
   const zoneCounts = new Map();
   for (const s of stations) {
     const z = s.zone || "UNASSIGNED";
@@ -62,18 +67,32 @@ function buildDatasets(dmJson, yvjJson, fetchedAt = new Date().toISOString()) {
     stations,
     zones,
     meta: {
-      source: "DataMeet Railways (CC0-1.0) + IamYVJ Indian Railway Stations (MIT)",
-      attribution: "Data: DataMeet Railways (CC0-1.0) and IamYVJ Indian Railway Stations (MIT).",
-      source_urls: [DM_URL, YVJ_URL],
+      source: "DataMeet Railways (CC0-1.0) + IamYVJ Indian Railway Stations (MIT) + Wikidata (CC0) + Natural Earth (public domain)",
+      attribution: "Data: DataMeet Railways (CC0-1.0), IamYVJ Indian Railway Stations (MIT), Wikidata (CC0) and Natural Earth (public domain).",
+      source_urls: [
+        DM_URL,
+        YVJ_URL,
+        "https://www.wikidata.org/wiki/Property:P5696",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+      ],
       fetched_at: fetchedAt,
       counts: {
         stations: stations.length,
         with_coordinates: withCoordinates,
         with_zone: stations.filter((s) => s.zone !== null).length,
-        zones: zones.length,
+        with_state: stations.filter((s) => s.state !== null).length,
+        zones: zones.filter((z) => z.zone !== "UNASSIGNED").length,
       },
     },
   };
+}
+
+/** True when every data file already holds this content, so a refresh with no news leaves no commit. */
+function isUnchanged(outDir, files) {
+  return Object.entries(files).every(([name, text]) => {
+    const p = path.join(outDir, name);
+    return fs.existsSync(p) && fs.readFileSync(p, "utf8").replaceAll("\r\n", "\n") === text;
+  });
 }
 
 async function run({ outDir = DATA_DIR } = {}) {
@@ -87,8 +106,14 @@ async function run({ outDir = DATA_DIR } = {}) {
   }
 
   fs.mkdirSync(outDir, { recursive: true });
-  fs.writeFileSync(path.join(outDir, "stations.json"), `${JSON.stringify(next.stations)}\n`);
-  fs.writeFileSync(path.join(outDir, "zones.json"), `${JSON.stringify(next.zones, null, 2)}\n`);
+  const files = {
+    "stations.json": `${JSON.stringify(next.stations)}\n`,
+    "zones.json": `${JSON.stringify(next.zones, null, 2)}\n`,
+  };
+  if (fs.existsSync(metaPath) && isUnchanged(outDir, files)) {
+    next.meta.fetched_at = JSON.parse(fs.readFileSync(metaPath, "utf8")).fetched_at;
+  }
+  for (const [name, text] of Object.entries(files)) fs.writeFileSync(path.join(outDir, name), text);
   fs.writeFileSync(metaPath, `${JSON.stringify(next.meta, null, 2)}\n`);
   console.log(`stations=${next.stations.length} with_coordinates=${next.meta.counts.with_coordinates}`);
   return next;
@@ -101,4 +126,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { run, buildDatasets, assertCountWithinDropLimit };
+module.exports = { run, isUnchanged, buildDatasets, assertCountWithinDropLimit };

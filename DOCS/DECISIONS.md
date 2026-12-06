@@ -49,3 +49,11 @@
   3. `ADI` (`AHMEDABAD JN`, `lat: 23.025515, lon: 72.601516`): exact match with live DataMeet GeoJSON.
 - **8-Dimension Audit & Remediation Summary:**
   - Resolved all `prod-auditor` findings: full OpenAPI query/path parameter & 429 specs in `geo.mjs`, filtered `?`/`UNASSIGNED` zones accurately in UI + `zone=UNASSIGNED` query support in `stations-service.js`, raw-distance Haversine sorting before rounding, visible `limit` control for `/v1/stations/nearby` in `PlaygroundPage`, `guidesData.js` null-zone accuracy, bug/data-error section on `AboutPage`, and `role="alert"` / `aria-live="polite"`.
+
+## D-ENRICH — Filling Missing Zones and States (2026-12-06)
+
+- **Why:** upstream had no zone for 6,406 stations and no state for 6,361, including `NDLS`, `HWH` and `MAS`.
+- **Zone:** from the station's railway division on Wikidata (CC0). South Coast Railway (`SCoR`, from 1 June 2026) replaces `SCR`/`ECoR` for the sections it took over; the Waltair split follows the Cabinet note of 7 Feb 2025 (PIB 2100854).
+- **State:** from Natural Earth 10m boundaries (public domain), only when no other state is within 5 km. Against 3,985 stations with a known state this agrees on 3,866; 73 of the 119 others are Telangana stations upstream still lists under Andhra Pradesh, which are corrected.
+- **Result:** 1,514 stations without a zone and 1,364 without a state. They stay `null`.
+- **Refresh:** `ingest/reference/*.json` is committed and rebuilt by hand with `ingest/build-reference.js`.

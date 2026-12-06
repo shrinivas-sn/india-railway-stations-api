@@ -115,6 +115,16 @@ test('validation returns 400 on bad km/coords/limit/hostile params, 404 on unkno
       assert.equal(res.body.error.code, 'INVALID_PARAM');
     }
 
+    for (const [path404, code] of [
+      ['/v1/stations?zone=ZZZ', 'UNKNOWN_ZONE'],
+      ['/v1/stations?state=Atlantis', 'UNKNOWN_STATE'],
+    ]) {
+      const res = await getJson(url, path404);
+      assert.equal(res.status, 404, path404);
+      assert.equal(res.body.error.code, code);
+      assert.match(res.body.error.message, /Valid values: /);
+    }
+
     const notFound = await getJson(url, '/v1/stations/ZZZZZZ');
     assert.equal(notFound.status, 404);
     assert.equal(notFound.body.error.code, 'NOT_FOUND');
