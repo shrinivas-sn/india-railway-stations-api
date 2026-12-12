@@ -12,6 +12,11 @@ export const PAGE_META = {
     description:
       'Endpoint reference, Haversine nearby search rules, query parameters, OpenAPI spec, and curl examples.',
   },
+  stationCodeFinder: {
+    title: 'Railway Station Code Finder — Indian Railways Codes',
+    description:
+      "Find any Indian Railways station code by name, or a station's name by code, with zone and state. Free, no sign-up. No tickets or PNR.",
+  },
   playground: {
     title: 'API Playground | India Railway Stations API',
     description:
@@ -42,6 +47,7 @@ export const PAGE_META = {
 export function metaForPath(pathname) {
   if (pathname === '/') return PAGE_META.home;
   if (pathname === '/docs') return PAGE_META.docs;
+  if (pathname === '/station-code-finder') return PAGE_META.stationCodeFinder;
   if (pathname === '/playground') return PAGE_META.playground;
   if (pathname === '/guides') return PAGE_META.guides;
   if (pathname === '/status') return PAGE_META.status;

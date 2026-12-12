@@ -15,6 +15,7 @@ test('SSR renders every public route and 404 without errors', async () => {
 
   for (const route of [
     '/',
+    '/station-code-finder',
     '/docs',
     '/playground',
     '/guides',
@@ -25,6 +26,9 @@ test('SSR renders every public route and 404 without errors', async () => {
     const html = render(route, 'https://india-railway-stations-api.vercel.app');
     assert.ok(html.includes('<h1>'), `${route} missing <h1>`);
     assert.ok(html.includes('India Railway Stations API'), `${route} missing brand header`);
+    if (route === '/station-code-finder') {
+      assert.ok(html.includes('Railway station code finder'), '/station-code-finder missing H1');
+    }
   }
 
   const notFound = render('/nonexistent-route', 'https://india-railway-stations-api.vercel.app');

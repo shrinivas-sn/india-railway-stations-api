@@ -1,0 +1,289 @@
+{
+  "meta": {
+    "attribution": "Data: DataMeet Railways (CC0-1.0), IamYVJ Indian Railway Stations (MIT), Wikidata (CC0) and Natural Earth (public domain).",
+    "counts": {
+      "stations": 10758,
+      "with_coordinates": 8697,
+      "with_zone": 9244,
+      "with_state": 9394,
+      "zones": 18
+    }
+  },
+  "zones": [
+    {
+      "zone": "UNASSIGNED",
+      "count": 1514
+    },
+    {
+      "zone": "NR",
+      "count": 1062
+    },
+    {
+      "zone": "WR",
+      "count": 853
+    },
+    {
+      "zone": "SR",
+      "count": 778
+    },
+    {
+      "zone": "ECR",
+      "count": 703
+    },
+    {
+      "zone": "ER",
+      "count": 609
+    },
+    {
+      "zone": "NWR",
+      "count": 606
+    },
+    {
+      "zone": "NFR",
+      "count": 555
+    },
+    {
+      "zone": "CR",
+      "count": 541
+    },
+    {
+      "zone": "NER",
+      "count": 493
+    },
+    {
+      "zone": "SCoR",
+      "count": 457
+    },
+    {
+      "zone": "SWR",
+      "count": 422
+    },
+    {
+      "zone": "NCR",
+      "count": 414
+    },
+    {
+      "zone": "SCR",
+      "count": 389
+    },
+    {
+      "zone": "SER",
+      "count": 383
+    },
+    {
+      "zone": "WCR",
+      "count": 337
+    },
+    {
+      "zone": "SECR",
+      "count": 307
+    },
+    {
+      "zone": "ECoR",
+      "count": 268
+    },
+    {
+      "zone": "KR",
+      "count": 67
+    }
+  ],
+  "sample_stations": [
+    {
+      "code": "NDLS",
+      "name": "NEW DELHI",
+      "zone": "NR",
+      "state": "Delhi",
+      "coordinates": {
+        "lon": 77.22000399999999,
+        "lat": 28.642314
+      }
+    },
+    {
+      "code": "CSMT",
+      "name": "C Shivaji Maharaj T",
+      "zone": "CR",
+      "state": "Maharashtra",
+      "coordinates": null
+    },
+    {
+      "code": "CSTM",
+      "name": "MUMBAI CST",
+      "zone": "CR",
+      "state": "Maharashtra",
+      "coordinates": {
+        "lon": 72.836903,
+        "lat": 18.944481
+      }
+    },
+    {
+      "code": "HWH",
+      "name": "HOWRAH JN",
+      "zone": "ER",
+      "state": "West Bengal",
+      "coordinates": {
+        "lon": 88.34099900000001,
+        "lat": 22.584077999999998
+      }
+    },
+    {
+      "code": "MAS",
+      "name": "CHENNAI CENTRAL",
+      "zone": "SR",
+      "state": "Tamil Nadu",
+      "coordinates": {
+        "lon": 80.27485630000001,
+        "lat": 13.0847613
+      }
+    },
+    {
+      "code": "SBC",
+      "name": "BANGALORE CITY JN",
+      "zone": "SWR",
+      "state": "Karnataka",
+      "coordinates": {
+        "lon": 77.56808299999999,
+        "lat": 12.977595
+      }
+    },
+    {
+      "code": "SC",
+      "name": "SECUNDERABAD JN",
+      "zone": "SCR",
+      "state": "Telangana",
+      "coordinates": {
+        "lon": 78.50148100000001,
+        "lat": 17.433146999999998
+      }
+    },
+    {
+      "code": "PUNE",
+      "name": "PUNE JN",
+      "zone": "CR",
+      "state": "Maharashtra",
+      "coordinates": {
+        "lon": 73.873086,
+        "lat": 18.529378
+      }
+    },
+    {
+      "code": "ADI",
+      "name": "AHMEDABAD JN",
+      "zone": "WR",
+      "state": "Gujarat",
+      "coordinates": {
+        "lon": 72.601516,
+        "lat": 23.025515
+      }
+    },
+    {
+      "code": "JP",
+      "name": "JAIPUR",
+      "zone": "NWR",
+      "state": "Rajasthan",
+      "coordinates": {
+        "lon": 75.786923,
+        "lat": 26.920203
+      }
+    },
+    {
+      "code": "BPL",
+      "name": "BHOPAL JN",
+      "zone": "WCR",
+      "state": "Madhya Pradesh",
+      "coordinates": {
+        "lon": 77.4131428577,
+        "lat": 23.266884384300003
+      }
+    },
+    {
+      "code": "LKO",
+      "name": "LUCKNOW",
+      "zone": "NR",
+      "state": "Uttar Pradesh",
+      "coordinates": {
+        "lon": 80.925291,
+        "lat": 26.830675
+      }
+    },
+    {
+      "code": "CNB",
+      "name": "KANPUR CENTRAL",
+      "zone": "NCR",
+      "state": "Uttar Pradesh",
+      "coordinates": {
+        "lon": 80.350966,
+        "lat": 26.454240000000002
+      }
+    },
+    {
+      "code": "PNBE",
+      "name": "PATNA JN",
+      "zone": "ECR",
+      "state": "Bihar",
+      "coordinates": {
+        "lon": 85.136824,
+        "lat": 25.60256
+      }
+    },
+    {
+      "code": "BBS",
+      "name": "BHUBANESWAR",
+      "zone": "ECoR",
+      "state": "Odisha",
+      "coordinates": {
+        "lon": 85.84259499999999,
+        "lat": 20.265388
+      }
+    },
+    {
+      "code": "GHY",
+      "name": "GUWAHATI",
+      "zone": "NFR",
+      "state": "Assam",
+      "coordinates": {
+        "lon": 91.751851,
+        "lat": 26.182635
+      }
+    },
+    {
+      "code": "ERS",
+      "name": "ERNAKULAM JN",
+      "zone": "SR",
+      "state": "Kerala",
+      "coordinates": {
+        "lon": 76.290672,
+        "lat": 9.969541999999999
+      }
+    },
+    {
+      "code": "AGC",
+      "name": "AGRA CANTT",
+      "zone": "NCR",
+      "state": "Uttar Pradesh",
+      "coordinates": {
+        "lon": 77.990153,
+        "lat": 27.157992
+      }
+    },
+    {
+      "code": "BZA",
+      "name": "VIJAYAWADA JN",
+      "zone": "SCoR",
+      "state": "Andhra Pradesh",
+      "coordinates": {
+        "lon": 80.61864800000001,
+        "lat": 16.518262
+      }
+    },
+    {
+      "code": "NGP",
+      "name": "NAGPUR",
+      "zone": "CR",
+      "state": "Maharashtra",
+      "coordinates": {
+        "lon": 79.089004,
+        "lat": 21.153567
+      }
+    }
+  ]
+}
