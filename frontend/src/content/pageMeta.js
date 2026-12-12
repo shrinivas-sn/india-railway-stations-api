@@ -3,9 +3,9 @@ import { GUIDES } from './guidesData.js';
 
 export const PAGE_META = {
   home: {
-    title: 'India Railway Stations API | Station Codes & Lookup',
+    title: 'Indian Railway Station Code API — Free, No API Key',
     description:
-      `Keyless REST API serving ${COUNTS.stations} Indian railway station codes, zones, states, and ${COUNTS.with_coordinates} geocoded coordinates.`,
+      'Free, keyless Indian Railways station API: station codes with names, zones, states and coordinates. Search by name or find stations nearby.',
   },
   docs: {
     title: 'API Docs | India Railway Stations API',

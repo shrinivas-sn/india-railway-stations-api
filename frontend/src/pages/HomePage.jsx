@@ -52,7 +52,7 @@ export default function HomePage() {
   return (
     <div className="page-stack">
       <section className="card">
-        <h1>India Railway Stations API</h1>
+        <h1>Indian Railway Station Code API</h1>
         <p className="hero-lead">
           Keyless JSON REST API serving {snapshot.meta.counts.stations.toLocaleString('en-IN')} Indian railway station codes, zones, states, and coordinates merged from DataMeet Railways, IamYVJ, Wikidata and Natural Earth.
         </p>
